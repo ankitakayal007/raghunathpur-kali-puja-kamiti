@@ -105,30 +105,42 @@
 
     <!-- ==================== TOP HEADER & APP BAR ==================== -->
     <header id="mainHeader" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-40 shadow-lg no-print transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-            <!-- Brand / Club Name -->
-            <div class="flex items-center gap-3 min-w-0">
-                <div id="headerLogoBox" onclick="openSettingsModal()" title="Click to change Logo (4:3)" class="cursor-pointer w-[64px] h-[48px] sm:w-[76px] sm:h-[57px] rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-2xl shadow-inner shrink-0 overflow-hidden border border-amber-300/60">
-                    <i class="fa-solid fa-om"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 id="headerOrgName" class="font-bold text-base sm:text-lg tracking-tight truncate">Raghunath Pur Kali Puja Komiti</h1>
-                        <span id="liveSyncBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/40 font-semibold flex items-center gap-1 shrink-0">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live
-                        </span>
-                        <span id="lockBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 font-semibold shrink-0">
-                            <i class="fa-solid fa-lock mr-1"></i>View Only
-                        </span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+            <!-- Row 1 (Mobile) / Left Side (Desktop): Logo + Komiti Name + Live/Lock Badges -->
+            <div class="flex items-center justify-between gap-2.5 min-w-0">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                    <div id="headerLogoBox" onclick="openSettingsModal()" title="Click to change Logo (4:3)" class="cursor-pointer w-[56px] h-[42px] sm:w-[76px] sm:h-[57px] rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-extrabold text-2xl shadow-inner shrink-0 overflow-hidden border border-amber-300/60">
+                        <i class="fa-solid fa-om"></i>
                     </div>
-                    <p class="text-[11px] sm:text-xs text-emerald-200 truncate">Sadasya • Parar Chanda • Dan • Khorcha • Sud Hisab</p>
+                    <div class="min-w-0 flex-1">
+                        <h1 id="headerOrgName" class="font-bold text-sm sm:text-lg leading-snug tracking-tight break-words sm:truncate text-white">Raghunath Pur Kali Puja Komiti</h1>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <span id="liveSyncBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/40 font-semibold inline-flex items-center gap-1 shrink-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live
+                            </span>
+                            <span id="lockBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 font-semibold inline-flex items-center shrink-0">
+                                <i class="fa-solid fa-lock mr-1"></i>View Only
+                            </span>
+                            <span class="hidden sm:inline text-xs text-emerald-200 truncate">• Sadasya • Parar Chanda • Dan • Khorcha</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Quick Lock & Settings Buttons on Top Right -->
+                <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+                    <button onclick="toggleLockState()" id="btnLockToggleMobile" title="Admin Lock / Unlock" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center justify-center transition">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                    </button>
+                    <button onclick="openSettingsModal()" title="Settings & Backup" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center justify-center transition">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Action Controls -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Row 2 (Mobile) / Right Side (Desktop): Theme Colors, Language, Financial Year & Action Controls -->
+            <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pt-1.5 lg:pt-0 border-t border-white/10 lg:border-t-0 shrink-0">
                 <!-- 4 Theme Color Switcher -->
-                <div class="flex items-center gap-1 bg-black/25 border border-white/20 rounded-xl px-2 py-1.5" title="Change Theme Color">
+                <div class="flex items-center gap-1.5 bg-black/25 border border-white/20 rounded-xl px-2 py-1.5 shrink-0" title="Change Theme Color">
                     <button type="button" onclick="changeAppTheme('emerald')" data-theme-btn="emerald" title="Emerald Green" class="w-4 h-4 rounded-full bg-emerald-500 border-2 border-white shadow-sm hover:scale-110 transition"></button>
                     <button type="button" onclick="changeAppTheme('crimson')" data-theme-btn="crimson" title="Kali Puja Red" class="w-4 h-4 rounded-full bg-rose-600 border border-white/70 shadow-sm hover:scale-110 transition"></button>
                     <button type="button" onclick="changeAppTheme('royal')" data-theme-btn="royal" title="Royal Blue" class="w-4 h-4 rounded-full bg-indigo-500 border border-white/70 shadow-sm hover:scale-110 transition"></button>
@@ -136,7 +148,7 @@
                 </div>
 
                 <!-- Language Switcher -->
-                <div class="flex items-center gap-1 bg-emerald-950/80 border border-emerald-400/40 rounded-xl px-2 py-1">
+                <div class="flex items-center gap-1 bg-black/30 border border-white/20 rounded-xl px-2 py-1 shrink-0">
                     <i class="fa-solid fa-language text-amber-300 text-xs"></i>
                     <select id="globalLanguage" onchange="handleLanguageChange()" title="Select Language / ভাষা নির্বাচন করুন" class="bg-transparent text-white font-bold text-xs outline-none cursor-pointer">
                         <option value="en" class="text-slate-900">English</option>
@@ -145,7 +157,7 @@
                 </div>
 
                 <!-- Financial Year Selector -->
-                <div class="flex items-center gap-1 bg-emerald-950/80 border border-amber-400/40 rounded-xl px-2 py-1">
+                <div class="flex items-center gap-1 bg-black/30 border border-amber-400/40 rounded-xl px-2 py-1 shrink-0">
                     <i class="fa-solid fa-calendar-days text-amber-300 text-xs"></i>
                     <select id="globalFinancialYear" onchange="handleFinancialYearChange()" title="Select Financial Year" class="bg-transparent text-amber-300 font-bold text-xs outline-none cursor-pointer">
                         <option value="2026-2027" class="text-slate-900" selected>FY 2026-2027</option>
@@ -153,17 +165,17 @@
                     <button onclick="promptAddFinancialYear()" title="Add New Financial Year" class="text-[11px] bg-amber-400/20 hover:bg-amber-400/40 text-amber-200 px-1.5 py-0.5 rounded font-bold">+</button>
                 </div>
 
-                <button id="btnInstallApp" onclick="triggerInstall()" title="Install App on Mobile / Computer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow transition">
+                <button id="btnInstallApp" onclick="triggerInstall()" title="Install App on Mobile / Computer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-xs shadow transition shrink-0">
                     <i class="fa-solid fa-mobile-screen-button"></i>
                     <span class="hidden sm:inline" data-i18n="installApp">Install App</span>
                 </button>
 
-                <button onclick="toggleLockState()" id="btnLockToggle" title="Admin Lock / Unlock" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition">
+                <button onclick="toggleLockState()" id="btnLockToggle" title="Admin Lock / Unlock" class="hidden lg:flex p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium items-center gap-1.5 transition shrink-0">
                     <i id="lockIcon" class="fa-solid fa-lock text-rose-300"></i>
                     <span id="lockText" class="hidden md:inline">View Only</span>
                 </button>
 
-                <button onclick="openSettingsModal()" title="Settings & Backup" class="p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center gap-1.5 transition">
+                <button onclick="openSettingsModal()" title="Settings & Backup" class="hidden lg:flex p-2 sm:px-3 sm:py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium items-center gap-1.5 transition shrink-0">
                     <i class="fa-solid fa-gear"></i>
                     <span class="hidden md:inline" data-i18n="backupBtn">Backup</span>
                 </button>
@@ -1342,7 +1354,7 @@
             orgLogo: "",
             theme: "emerald",
             lang: "en",
-            adminPin: "1985",
+            adminPin: "1234",
             isLocked: true,
             financialYears: ["2024-2025", "2025-2026", "2026-2027", "2027-2028"],
             activeFinancialYear: "2026-2027",
@@ -3484,7 +3496,7 @@
         function updatePinStatusBadge() {
             const badge = document.getElementById('pinStatusBadge');
             if (!badge) return;
-            if (String(appState.adminPin) === '1234') {
+            if (String(appState.adminPin) === '1985') {
                 badge.textContent = 'Default PIN Active (1234)';
                 badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950';
             } else {
