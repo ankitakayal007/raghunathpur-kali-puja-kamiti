@@ -1545,6 +1545,7 @@
                                     sudeDeoya: Array.isArray(remote.sudeDeoya) ? remote.sudeDeoya : [],
                                     sudJoma: Array.isArray(remote.sudJoma) ? remote.sudJoma : []
                                 };
+                                const cleanedOrphans = cleanupOrphanedSadasyaChanda();
                                 try {
                                     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
                                 } catch (e) {}
@@ -1554,6 +1555,9 @@
                                 renderAll();
                                 isApplyingRemoteUpdate = false;
                                 hasLoadedInitialCloud = true;
+                                if (cleanedOrphans) {
+                                    pushStateToCloud();
+                                }
                             } else if (!hasLoadedInitialCloud) {
                                 hasLoadedInitialCloud = true;
                                 pushStateToCloud();
@@ -1653,10 +1657,26 @@
                 } else {
                     loadSampleData(false);
                 }
+                cleanupOrphanedSadasyaChanda();
             } catch (err) {
                 console.error('Error loading saved data:', err);
                 loadSampleData(false);
             }
+        }
+
+        // Automatically remove orphaned Sadasya Chanda records whose member was already deleted
+        function cleanupOrphanedSadasyaChanda() {
+            if (!Array.isArray(appState.chanda) || !Array.isArray(appState.sadasya)) return false;
+            const beforeLen = appState.chanda.length;
+            appState.chanda = appState.chanda.filter(c => {
+                if (!c.isSadasya) return true;
+                const memberExists = appState.sadasya.some(m =>
+                    (c.sadasyaId && m.id === c.sadasyaId) ||
+                    (m.name && c.name && m.name.trim().toLowerCase() === c.name.trim().toLowerCase())
+                );
+                return memberExists;
+            });
+            return appState.chanda.length !== beforeLen;
         }
 
         // ==================== 2. LANGUAGE & TRANSLATIONS ====================
@@ -2801,7 +2821,18 @@
                 message: 'Ei entry-ti delete korar jonno Admin PIN din:',
                 requirePin: true,
                 onConfirm: () => {
-                    appState[collection] = appState[collection].filter(x => x.id !== id);
+                    if (collection === 'sadasya') {
+                        const targetMember = appState.sadasya.find(x => x.id === id);
+                        appState.sadasya = appState.sadasya.filter(x => x.id !== id);
+                        // Also remove any linked Sadasya Chanda entry so orphaned amounts don't stay in Report/Totals
+                        appState.chanda = appState.chanda.filter(c => {
+                            if (c.sadasyaId === id) return false;
+                            if (targetMember && c.isSadasya && c.name.toLowerCase() === targetMember.name.toLowerCase()) return false;
+                            return true;
+                        });
+                    } else {
+                        appState[collection] = appState[collection].filter(x => x.id !== id);
+                    }
                     saveState(true);
                     renderAll();
                     showToast('Entry deleted!', 'warning');
